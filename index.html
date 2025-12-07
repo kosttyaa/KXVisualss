@@ -1,0 +1,1903 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KXVisuals — AI-відеомонтаж нового покоління</title>
+  <meta name="description" content="Професійний AI-відеомонтаж для бізнесу та брендів. Трансформуємо звичайне відео у контент, що продає." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* ======================================= */
+    /* === УЛЬТРА-ПРЕМІУМ ДИЗАЙН 2.0 === */
+    /* ======================================= */
+    
+    :root {
+      --bg: #000000;
+      --card: #0A0A0A;
+      --elevated: #111111;
+      --text: #FFFFFF;
+      --text-muted: #B0B0B0;
+      --accent: #FF0033;
+      --accent-glow: rgba(255, 0, 51, 0.15);
+      --accent-secondary: #FF3366;
+      --border: rgba(255, 255, 255, 0.08);
+      --gradient: linear-gradient(135deg, #FF0033 0%, #FF3366 50%, #fa9e13 100%);
+      --gradient-dark: linear-gradient(135deg, #0A0A0A 0%, #111111 100%);
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.6;
+      position: relative;
+    }
+    
+    /* ===== АНІМОВАНИЙ ФОН ===== */
+    .animated-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -100;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    
+    .bg-grid {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        linear-gradient(rgba(255, 0, 51, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 0, 51, 0.03) 1px, transparent 1px);
+      background-size: 50px 50px;
+      opacity: 0.3;
+    }
+    
+    .bg-particles {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+    }
+    
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: float-particle 20s infinite linear;
+    }
+    
+    @keyframes float-particle {
+      0% {
+        transform: translateY(100vh) translateX(0);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.7;
+      }
+      90% {
+        opacity: 0.7;
+      }
+      100% {
+        transform: translateY(-100px) translateX(100px);
+        opacity: 0;
+      }
+    }
+    
+    .pulse-circle {
+      position: absolute;
+      border: 1px solid rgba(255, 0, 51, 0.1);
+      border-radius: 50%;
+      animation: pulse-circle 8s infinite ease-in-out;
+    }
+    
+    @keyframes pulse-circle {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.3;
+      }
+      50% {
+        transform: scale(1.1);
+        opacity: 0.5;
+      }
+    }
+    
+    /* ===== ТИПОГРАФІЯ ===== */
+    h1, h2, h3, h4 {
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+    
+    /* ===== КОНТЕЙНЕРИ ===== */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    
+    .container-wide {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    
+    /* ===== ГЕРОЙ СЕКЦІЯ (ОНОВЛЕНА) ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 120px 0 80px;
+    }
+    
+    .hero-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        radial-gradient(circle at 20% 50%, rgba(255, 0, 51, 0.25) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 51, 102, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 40% 80%, rgba(255, 102, 153, 0.15) 0%, transparent 50%);
+      z-index: -2;
+    }
+    
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    
+    .hero-content h1 {
+      font-size: 5rem;
+      margin-bottom: 24px;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      position: relative;
+    }
+    
+    .hero-content .tagline {
+      font-size: 1.5rem;
+      color: var(--text-muted);
+      margin-bottom: 48px;
+      font-weight: 500;
+    }
+    
+    /* ===== КНОПКА ЗАМОВИТИ (В СТИЛІ САЙТУ) ===== */
+    .btn-order {
+      background: var(--gradient) !important;
+      color: white !important;
+      font-weight: 900 !important;
+      border: none !important;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(255, 0, 51, 0.4) !important;
+      transition: all 0.3s ease !important;
+    }
+    
+    .btn-order::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s ease;
+    }
+    
+    .btn-order:hover::before {
+      left: 100%;
+    }
+    
+    .btn-order:hover {
+      transform: translateY(-5px) !important;
+      box-shadow: 0 15px 50px rgba(255, 0, 51, 0.6) !important;
+    }
+    
+    /* Анімація для головної кнопки Замовити */
+    .btn-main-order {
+      animation: pulse-order 2s infinite;
+    }
+    
+    @keyframes pulse-order {
+      0%, 100% { 
+        box-shadow: 0 10px 40px rgba(255, 0, 51, 0.4); 
+      }
+      50% { 
+        box-shadow: 0 10px 40px rgba(255, 0, 51, 0.4),
+                    0 0 20px rgba(255, 0, 51, 0.4); 
+      }
+    }
+    
+    /* ===== ЛОГОТИП (ОНОВЛЕННЯ САЙТУ) ===== */
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 900;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-decoration: none;
+      position: relative;
+      padding: 5px 0;
+      cursor: pointer;
+    }
+    
+    .logo::after {
+      content: '🔄';
+      position: absolute;
+      right: -30px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1rem;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    .logo:hover::after {
+      opacity: 1;
+    }
+    
+    .logo::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--gradient);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.5s ease;
+    }
+    
+    .logo:hover::before {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+    
+    /* Анімація оновлення сайту */
+    .site-updating {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease;
+    }
+    
+    .site-updating.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    
+    .update-spinner {
+      width: 80px;
+      height: 80px;
+      border: 4px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-bottom: 20px;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    .update-text {
+      font-size: 1.5rem;
+      font-weight: 700;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    /* ===== НОВИЙ КОНТЕНТ У ВЕРХНІЙ ЧАСТИНІ ===== */
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 40px;
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+    }
+    
+    .hero-stat {
+      text-align: center;
+    }
+    
+    .hero-stat-number {
+      font-size: 2.5rem;
+      font-weight: 900;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+      display: block;
+    }
+    
+    .hero-stat-label {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    /* ===== ЦИФРОВА ПАНЕЛЬ ===== */
+    .stats-panel {
+      background: rgba(10, 10, 10, 0.7);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 40px;
+      margin-top: 60px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+    
+    .stats-panel::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--gradient);
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+    }
+    
+    .stat-item {
+      text-align: center;
+      padding: 20px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.02);
+      transition: all 0.3s ease;
+    }
+    
+    .stat-item:hover {
+      background: rgba(255, 255, 255, 0.05);
+      transform: translateY(-5px);
+    }
+    
+    .stat-number {
+      font-size: 3.5rem;
+      font-weight: 900;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: 8px;
+      position: relative;
+      display: inline-block;
+      text-shadow: 0 0 30px rgba(255, 0, 51, 0.3);
+    }
+    
+    .stat-number::after {
+      content: '+';
+      position: absolute;
+      right: -20px;
+      top: 0;
+      font-size: 2rem;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .stat-label {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 600;
+    }
+    
+    /* ===== КНОПКИ ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 36px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+    
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+      transition: left 0.5s ease;
+    }
+    
+    .btn:hover::before {
+      left: 100%;
+    }
+    
+    .btn-primary {
+      background: var(--gradient);
+      color: white;
+      box-shadow: 0 10px 30px rgba(255, 0, 51, 0.3);
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(255, 0, 51, 0.4);
+    }
+    
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-3px);
+    }
+    
+    .btn-group {
+      display: flex;
+      gap: 16px;
+      margin-top: 40px;
+    }
+    
+    /* ===== ХЕДЕР ===== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 20px 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      transition: all 0.3s ease;
+    }
+    
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .nav-menu {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+    }
+    
+    .nav-menu a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.3s ease;
+      position: relative;
+      padding: 8px 0;
+    }
+    
+    .nav-menu a:hover {
+      color: var(--text);
+    }
+    
+    .nav-menu a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--gradient);
+      transition: width 0.3s ease;
+    }
+    
+    .nav-menu a:hover::after {
+      width: 100%;
+    }
+    
+    /* ===== СЕКЦІЇ ===== */
+    section {
+      padding: 120px 0;
+      position: relative;
+    }
+    
+    .section-header {
+      text-align: center;
+      margin-bottom: 80px;
+    }
+    
+    .section-title {
+      font-size: 3.5rem;
+      margin-bottom: 16px;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: inline-block;
+    }
+    
+    .section-subtitle {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    /* ===== ПОРТФОЛІО З ВІДЕО ===== */
+    .portfolio-section {
+      background: var(--elevated);
+      border-radius: 40px;
+      padding: 80px;
+      margin: 80px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .portfolio-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--gradient);
+    }
+    
+    /* Простий ряд відео */
+    .video-row {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+      margin-top: 60px;
+    }
+    
+    .video-item {
+      flex: 0 0 calc(33.333% - 20px);
+      max-width: 350px;
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: block;
+    }
+    
+    .video-item:hover {
+      transform: translateY(-10px);
+    }
+    
+    .video-item img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .video-item:hover img {
+      transform: scale(1.1);
+    }
+    
+    .video-info {
+      padding: 20px;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+    }
+    
+    .video-info h4 {
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    
+    .video-stats {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    
+    .video-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    .video-item:hover .video-overlay {
+      opacity: 1;
+    }
+    
+    .play-icon {
+      width: 60px;
+      height: 60px;
+      background: var(--gradient);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.5rem;
+      transform: scale(0.8);
+      transition: transform 0.3s ease;
+    }
+    
+    .video-item:hover .play-icon {
+      transform: scale(1);
+    }
+    
+    /* ===== ТАРИФИ ===== */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+    
+    .pricing-card {
+      background: var(--elevated);
+      border-radius: 24px;
+      padding: 40px;
+      border: 1px solid var(--border);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .pricing-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--gradient);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+    
+    .pricing-card:hover::before {
+      transform: scaleX(1);
+    }
+    
+    .pricing-card.featured {
+      border: 2px solid var(--accent);
+      transform: translateY(-20px);
+      box-shadow: 0 20px 60px rgba(255, 0, 51, 0.2);
+    }
+    
+    .pricing-card.featured::before {
+      transform: scaleX(1);
+    }
+    
+    .pricing-card:hover {
+      transform: translateY(-10px);
+      border-color: var(--accent);
+      box-shadow: 0 20px 40px rgba(255, 0, 51, 0.1);
+    }
+    
+    .pricing-card.featured:hover {
+      transform: translateY(-30px);
+    }
+    
+    .pricing-badge {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: var(--gradient);
+      color: white;
+      padding: 8px 16px;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    
+    .pricing-title {
+      font-size: 1.8rem;
+      margin-bottom: 16px;
+    }
+    
+    .pricing-price {
+      font-size: 3rem;
+      font-weight: 900;
+      margin-bottom: 30px;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .pricing-features {
+      list-style: none;
+      margin-bottom: 40px;
+    }
+    
+    .pricing-features li {
+      margin-bottom: 12px;
+      padding-left: 28px;
+      position: relative;
+      color: var(--text-muted);
+    }
+    
+    .pricing-features li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: bold;
+    }
+    
+    /* ===== ФОРМА (ПОКРАЩЕНА) ===== */
+    .form-section {
+      background: var(--elevated);
+      border-radius: 32px;
+      padding: 80px;
+      margin-top: 80px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    
+    .form-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--gradient);
+    }
+    
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+    }
+    
+    .form-intro h3 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+    }
+    
+    .form-intro p {
+      color: var(--text-muted);
+      margin-bottom: 40px;
+    }
+    
+    .form-facts {
+      margin-top: 40px;
+    }
+    
+    .fact-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.02);
+    }
+    
+    .fact-item i {
+      color: var(--accent);
+    }
+    
+    .form-wrapper {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 40px;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    }
+    
+    .form-group {
+      margin-bottom: 24px;
+      position: relative;
+    }
+    
+    .form-label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+    
+    .form-input {
+      width: 100%;
+      padding: 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      font-family: 'Inter', sans-serif;
+    }
+    
+    .form-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+      background: rgba(255, 255, 255, 0.05);
+    }
+    
+    /* ===== СТИЛЬ ДЛЯ SELECT ===== */
+    .select-wrapper {
+      position: relative;
+    }
+    
+    .select-wrapper::after {
+      content: '▼';
+      position: absolute;
+      top: 50%;
+      right: 16px;
+      transform: translateY(-50%);
+      color: var(--accent);
+      font-size: 0.8rem;
+      pointer-events: none;
+    }
+    
+    .form-select {
+      width: 100%;
+      padding: 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      appearance: none;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+    }
+    
+    .form-select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+      background: rgba(255, 255, 255, 0.05);
+    }
+    
+    .form-select option {
+      background: var(--card);
+      color: var(--text);
+      padding: 10px;
+    }
+    
+    textarea.form-input {
+      min-height: 120px;
+      resize: vertical;
+    }
+    
+    /* ===== НОВИЙ БЛОК: ЧОМУ МИ ===== */
+    .why-us {
+      background: var(--gradient-dark);
+      border-radius: 32px;
+      padding: 80px;
+      margin: 80px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .why-us::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--gradient);
+    }
+    
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      margin-top: 60px;
+    }
+    
+    .why-card {
+      text-align: center;
+      padding: 40px 30px;
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      transition: all 0.3s ease;
+    }
+    
+    .why-card:hover {
+      transform: translateY(-10px);
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.05);
+    }
+    
+    .why-icon {
+      width: 70px;
+      height: 70px;
+      background: var(--gradient);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 1.8rem;
+      color: white;
+    }
+    
+    /* ===== ФУТЕР ===== */
+    footer {
+      background: var(--elevated);
+      padding: 80px 0 40px;
+      border-top: 1px solid var(--border);
+      position: relative;
+    }
+    
+    .footer-content {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 60px;
+      margin-bottom: 60px;
+    }
+    
+    .footer-brand {
+      font-size: 1.8rem;
+      font-weight: 900;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 20px;
+    }
+    
+    .footer-copyright {
+      text-align: center;
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    
+    /* ===== АДАПТИВ ===== */
+    @media (max-width: 1200px) {
+      .hero-content h1 {
+        font-size: 4rem;
+      }
+      
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .video-item {
+        flex: 0 0 calc(50% - 15px);
+      }
+      
+      .why-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    
+    @media (max-width: 992px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 60px;
+      }
+      
+      .pricing-grid {
+        grid-template-columns: 1fr;
+        max-width: 500px;
+        margin: 0 auto;
+      }
+      
+      .pricing-card.featured {
+        transform: none;
+      }
+      
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .footer-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      
+      .video-item {
+        flex: 0 0 100%;
+        max-width: 400px;
+        margin: 0 auto;
+      }
+      
+      .why-grid {
+        grid-template-columns: 1fr;
+        max-width: 500px;
+        margin: 60px auto 0;
+      }
+      
+      .form-section,
+      .portfolio-section,
+      .why-us {
+        padding: 40px;
+      }
+      
+      .hero-stats {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 30px;
+      }
+      
+      .nav-menu {
+        gap: 20px;
+      }
+      
+      .nav-menu a.btn-order {
+        padding: 6px 12px;
+        font-size: 0.8rem;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .hero-content h1 {
+        font-size: 3rem;
+      }
+      
+      .section-title {
+        font-size: 2.5rem;
+      }
+      
+      .btn-group {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      
+      .nav-menu {
+        display: none;
+      }
+      
+      .stat-number {
+        font-size: 2.5rem;
+      }
+      
+      .video-item img {
+        height: 180px;
+      }
+      
+      .hero-stat-number {
+        font-size: 2rem;
+      }
+    }
+    
+    /* ===== АНІМАЦІЇ ===== */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+    
+    .floating {
+      animation: float 6s ease-in-out infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+    
+    .pulse {
+      animation: pulse 2s ease-in-out infinite;
+    }
+    
+    @keyframes glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(255, 0, 51, 0.3); }
+      50% { box-shadow: 0 0 40px rgba(255, 0, 51, 0.5); }
+    }
+    
+    .glow {
+      animation: glow 3s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body>
+  <!-- Екран оновлення сайту -->
+  <div class="site-updating" id="siteUpdating">
+    <div class="update-spinner"></div>
+    <div class="update-text">Оновлення KXVisuals...</div>
+  </div>
+
+  <!-- Анімований фон -->
+  <div class="animated-bg" id="animatedBg"></div>
+
+  <!-- Хедер -->
+  <header>
+    <div class="container header-content">
+      <a href="#" class="logo" id="siteLogo">KXVisuals</a>
+      <nav class="nav-menu">
+        <a href="#results">Результати</a>
+        <a href="#portfolio">Портфоліо</a>
+        <a href="#why">Чому ми</a>
+        <a href="#pricing">Тарифи</a>
+        <a href="#order" class="btn btn-order" style="padding: 8px 20px; font-size: 0.9rem;">Замовити</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Герой -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <h1>AI-відео, що збільшує конверсії на <span style="color: #FF0033;">200%</span></h1>
+        <p class="tagline">Трансформуємо звичайне відео у контент, який хоче дивитись мільйонна аудиторія</p>
+        
+        <!-- Доданий новий контент -->
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="hero-stat-number">5г</span>
+            <div class="hero-stat-label">Термін виконання</div>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-number">189%</span>
+            <div class="hero-stat-label">Зростання конверсії</div>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-number">83%</span>
+            <div class="hero-stat-label">Задоволених клієнтів</div>
+          </div>
+        </div>
+        
+        <div class="btn-group">
+          <a href="#order" class="btn btn-order btn-main-order">
+            <i class="fas fa-rocket"></i>
+            Запустити проєкт
+          </a>
+          <a href="#portfolio" class="btn btn-secondary">
+            <i class="fas fa-play-circle"></i>
+            Переглянути роботи
+          </a>
+        </div>
+      </div>
+      
+      <div class="hero-visual">
+        <!-- Оновлена 3D візуалізація -->
+        <div style="width: 100%; height: 400px; background: rgba(255,255,255,0.02); border-radius: 24px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;">
+          <div class="pulse-circle" style="width: 300px; height: 300px; animation-delay: 0s;"></div>
+          <div class="pulse-circle" style="width: 200px; height: 200px; animation-delay: 1s;"></div>
+          <div class="pulse-circle" style="width: 100px; height: 100px; animation-delay: 2s;"></div>
+          
+          <!-- Доданий текст у центрі -->
+          <div style="text-align: center; z-index: 2; padding: 20px;">
+            <i class="fas fa-play-circle" style="font-size: 4rem; color: var(--accent); margin-bottom: 20px; display: block;"></i>
+            <h3 style="margin-bottom: 10px; color: white;">AI-монтаж за 24 години</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Найшвидша обробка відео на ринку</p>
+          </div>
+          
+          <!-- Доданий елемент що плаває -->
+          <div style="position: absolute; top: 20px; right: 20px; background: rgba(255, 0, 51, 0.2); padding: 8px 16px; border-radius: 20px; font-size: 0.8rem; animation: float 4s ease-in-out infinite;">
+            🔥 Топ-позиції
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Результати -->
+  <section id="results" class="container">
+    <div class="section-header">
+      <h2 class="section-title">Цифри, що говорять самі за себе</h2>
+      <p class="section-subtitle">Реальна статистика з проєктів наших клієнтів</p>
+    </div>
+    
+    <div class="stats-panel">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-number">100 +</div>
+          <div class="stat-label">Клієнтів</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">1247</div>
+          <div class="stat-label">Тисяч відео</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">189</div>
+          <div class="stat-label">% Зростання</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">24/7</div>
+          <div class="stat-label">Підтримка</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Портфоліо з відео -->
+  <section id="portfolio" class="container">
+    <div class="portfolio-section">
+      <div class="section-header">
+        <h2 class="section-title">Відео, що зламали інтернет</h2>
+        <p class="section-subtitle">Натисніть на відео щоб переглянути на YouTube</p>
+      </div>
+      
+      <!-- Ряд відео -->
+      <div class="video-row">
+        <a href="https://www.youtube.com/watch?v=8kmODaPuGTg" target="_blank" class="video-item">
+          <img src="https://img.youtube.com/vi/8kmODaPuGTg/maxresdefault.jpg" alt="Відео 1">
+          <div class="video-overlay">
+            <div class="play-icon">
+              <i class="fas fa-play"></i>
+            </div>
+          </div>
+          <div class="video-info">
+            <h4>Для бренду одягу</h4>
+            <div class="video-stats">
+              <span><i class="fas fa-eye"></i> 1M</span>
+              <span><i class="fas fa-heart"></i> 150K</span>
+              <span><i class="fas fa-share"></i> 76K</span>
+            </div>
+          </div>
+        </a>
+        
+        <a href="https://www.youtube.com/watch?v=_ZP3nNZ2gqc" target="_blank" class="video-item">
+          <img src="https://img.youtube.com/vi/_ZP3nNZ2gqc/maxresdefault.jpg" alt="Відео 2">
+          <div class="video-overlay">
+            <div class="play-icon">
+              <i class="fas fa-play"></i>
+            </div>
+          </div>
+          <div class="video-info">
+            <h4>Фітнес-студія</h4>
+            <div class="video-stats">
+              <span><i class="fas fa-eye"></i> 1.7M</span>
+              <span><i class="fas fa-heart"></i> 227K</span>
+              <span><i class="fas fa-share"></i> 82K</span>
+            </div>
+          </div>
+        </a>
+        
+        <a href="https://www.youtube.com/watch?v=M5Nn5a5JEH0" target="_blank" class="video-item">
+          <img src="https://img.youtube.com/vi/M5Nn5a5JEH0/maxresdefault.jpg" alt="Відео 3">
+          <div class="video-overlay">
+            <div class="play-icon">
+              <i class="fas fa-play"></i>
+            </div>
+          </div>
+          <div class="video-info">
+            <h4>SaaS-проєкт</h4>
+            <div class="video-stats">
+              <span><i class="fas fa-eye"></i> 2.2M</span>
+              <span><i class="fas fa-heart"></i> 249K</span>
+              <span><i class="fas fa-share"></i> 110K</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Чому ми -->
+  <section id="why" class="container">
+    <div class="why-us">
+      <div class="section-header">
+        <h2 class="section-title">Чому обирають саме нас</h2>
+        <p class="section-subtitle">3 причин, через які клієнти повертаються знову і знову</p>
+      </div>
+      
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-icon">
+            <i class="fas fa-bolt"></i>
+          </div>
+          <h3>Швидкість</h3>
+          <p>Середній термін виконання — 5 години. Найшвидший AI-монтаж на ринку.</p>
+        </div>
+        
+        <div class="why-card">
+          <div class="why-icon">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <h3>Результат</h3>
+          <p>Середнє зростання конверсії — 189%. Кожне відео працює на продажі.</p>
+        </div>
+        
+        <div class="why-card">
+          <div class="why-icon">
+            <i class="fas fa-robot"></i>
+          </div>
+          <h3>AI-технології</h3>
+          <p>10+ AI-інструментів для обробки. Автоматизація рутинних процесів.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Додаткові цифри -->
+  <section class="container">
+    <div class="stats-grid" style="margin-top: 60px;">
+      <div class="stat-item">
+        <div class="stat-number">68</div>
+        <div class="stat-label">Клієнтів повертаються</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">48</div>
+        <div class="stat-label">Годин на проєкт</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">10</div>
+        <div class="stat-label">AI-інструментів</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">1000</div>
+        <div class="stat-label">Проєктів річно</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Тарифи -->
+  <section id="pricing" class="container">
+    <div class="section-header">
+      <h2 class="section-title">Інвестиція, що окупається</h2>
+      <p class="section-subtitle">Кожна гривня приносить 5-10 гривень прибутку</p>
+    </div>
+    
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="pricing-title">Старт</div>
+        <div class="pricing-price">Від 500₴</div>
+        <ul class="pricing-features">
+          <li>Відео до 30 секунд</li>
+          <li>Базова AI-обробка</li>
+          <li>1 раунд правок</li>
+          <li>Термін: Від 4 години</li>
+          <li>Формати для соцмереж</li>
+        </ul>
+        <a href="#order" class="btn btn-secondary" style="width: 100%;">Обрати</a>
+      </div>
+      
+      <div class="pricing-card featured">
+        <div class="pricing-badge">Найпопулярніший</div>
+        <div class="pricing-title">Бізнес</div>
+        <div class="pricing-price"> Від 700₴</div>
+        <ul class="pricing-features">
+          <li>Відео до 1 хвилин</li>
+          <li>Повна AI-обробка</li>
+          <li>3 раунди правок</li>
+          <li>Аналітика ефективності</li>
+          <li>Термін: Від 5 годин</li>
+          <li>Стратегія контенту</li>
+        </ul>
+        <a href="#order" class="btn btn-order" style="width: 100%; padding: 16px;">Обрати</a>
+      </div>
+      
+      <div class="pricing-card">
+        <div class="pricing-title">Премиум</div>
+        <div class="pricing-price"> Від 1,200₴</div>
+        <ul class="pricing-features">
+          <li>Відео до 2 хвилин</li>
+          <li>AI + ручна обробка</li>
+          <li>Необмежені правки</li>
+          <li>Персональний менеджер</li>
+          <li>Термін: Від 6 годин</li>
+          <li>Консультація експерта</li>
+        </ul>
+        <a href="#order" class="btn btn-secondary" style="width: 100%;">Обрати</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Форма -->
+  <section id="order" class="container">
+    <div class="form-section">
+      <div class="form-grid">
+        <div class="form-intro">
+          <h3>Готові до результату?</h3>
+          <p>Кожен другий клієнт отримує зростання продажів уже через 2 тижні після запуску відео.</p>
+          
+          <div class="form-facts">
+            <div class="fact-item">
+              <i class="fas fa-check-circle"></i>
+              <span>Середній чек зріс на 47%</span>
+            </div>
+            <div class="fact-item">
+              <i class="fas fa-check-circle"></i>
+              <span>Конверсія збільшилась на 189%</span>
+            </div>
+            <div class="fact-item">
+              <i class="fas fa-check-circle"></i>
+              <span>68% клієнтів рекомендують нас</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="form-wrapper">
+          <form id="orderForm">
+            <div class="form-group">
+              <label class="form-label">Ваше ім'я *</label>
+              <input type="text" class="form-input" placeholder="Олександр" required>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label">Email *</label>
+              <input type="email" class="form-input" placeholder="example@gmail.com" required>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label">Telegram/Phone *</label>
+              <input type="text" class="form-input" placeholder="@username або +380..." required>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label">Бюджет на проєкт *</label>
+              <div class="select-wrapper">
+                <select class="form-select" id="budgetSelect" required>
+                  <option value="" disabled selected style="color: #666;">Оберіть варіант</option>
+                  <option value="300" style="color: white;">Від 500₴ - Старт</option>
+                  <option value="1200" style="color: white;">Від 700₴ - Бізнес</option>
+                  <option value="2800" style="color: white;">Від 1,200₴ - Премиум</option>
+                  <option value="custom" style="color: white;">Індивідуально</option>
+                </select>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label">Опис проєкту</label>
+              <textarea class="form-input" placeholder="Опишіть, що потрібно зробити..." rows="4"></textarea>
+            </div>
+            
+            <button type="submit" class="btn btn-order" style="width: 100%;">
+              <i class="fas fa-paper-plane"></i>
+              Запустити проєкт
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Футер -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">KXVisuals</div>
+          <p style="color: var(--text-muted); margin-bottom: 20px;">AI-відеомонтаж нового покоління. Трансформуємо ваш контент у продаючий інструмент.</p>
+          <div class="btn-group">
+            <a href="https://t.me/kossttyaa" class="btn btn-secondary" style="padding: 12px 24px;">
+              <i class="fab fa-telegram"></i>
+              Telegram
+            </a>
+          </div>
+        </div>
+        
+        <div>
+          <h4 style="margin-bottom: 20px;">Навігація</h4>
+          <ul style="list-style: none;">
+            <li style="margin-bottom: 12px;"><a href="#results" style="color: var(--text-muted); text-decoration: none;">Результати</a></li>
+            <li style="margin-bottom: 12px;"><a href="#portfolio" style="color: var(--text-muted); text-decoration: none;">Портфоліо</a></li>
+            <li style="margin-bottom: 12px;"><a href="#why" style="color: var(--text-muted); text-decoration: none;">Чому ми</a></li>
+            <li style="margin-bottom: 12px;"><a href="#pricing" style="color: var(--text-muted); text-decoration: none;">Тарифи</a></li>
+            <li><a href="#order" style="color: var(--text-muted); text-decoration: none;">Замовити</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 style="margin-bottom: 20px;">Контакти</h4>
+          <ul style="list-style: none;">
+            <li style="margin-bottom: 12px; color: var(--text-muted);">
+              <i class="fas fa-clock"></i> Підтримка 24/7
+            </li>
+            <li style="margin-bottom: 12px; color: var(--text-muted);">
+              <i class="fas fa-rocket"></i> Виконуємо за 4-24 год
+            </li>
+            <li style="color: var(--text-muted);">
+              <i class="fas fa-chart-line"></i> Гарантуємо результат
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-copyright">
+        © 2025 KXVisuals. Усі права захищені. Кожна цифра підтверджена реальними кейсами.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ===== АНІМОВАНИЙ ФОН =====
+    function createAnimatedBackground() {
+      const bg = document.getElementById('animatedBg');
+      const particlesContainer = document.createElement('div');
+      particlesContainer.className = 'bg-particles';
+      
+      // Створюємо сітку
+      const grid = document.createElement('div');
+      grid.className = 'bg-grid';
+      bg.appendChild(grid);
+      
+      // Створюємо частинки
+      for (let i = 0; i < 50; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.left = `${Math.random() * 100}%`;
+        particle.style.top = `${Math.random() * 100}%`;
+        particle.style.animationDelay = `${Math.random() * 20}s`;
+        particle.style.animationDuration = `${15 + Math.random() * 20}s`;
+        particle.style.opacity = Math.random() * 0.5 + 0.1;
+        particle.style.width = `${Math.random() * 6 + 2}px`;
+        particle.style.height = particle.style.width;
+        particlesContainer.appendChild(particle);
+      }
+      
+      bg.appendChild(particlesContainer);
+      
+      // Створюємо пульсуючі кола
+      for (let i = 0; i < 5; i++) {
+        const circle = document.createElement('div');
+        circle.className = 'pulse-circle';
+        circle.style.left = `${Math.random() * 100}%`;
+        circle.style.top = `${Math.random() * 100}%`;
+        circle.style.width = `${100 + Math.random() * 300}px`;
+        circle.style.height = circle.style.width;
+        circle.style.animationDelay = `${Math.random() * 8}s`;
+        bg.appendChild(circle);
+      }
+    }
+
+    // ===== ОНОВЛЕННЯ САЙТУ ПРИ КЛІКУ НА ЛОГО =====
+    function initSiteUpdate() {
+      const logo = document.getElementById('siteLogo');
+      const updateScreen = document.getElementById('siteUpdating');
+      
+      logo.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        // Показуємо екран оновлення
+        updateScreen.classList.add('active');
+        
+        // Симулюємо оновлення сайту
+        setTimeout(() => {
+          // Оновлюємо цифри статистики
+          updateStatistics();
+          
+          // Анімуємо кнопки
+          animateButtons();
+          
+          // Додаємо ефект для відео
+          animateVideoItems();
+          
+          // Ховаємо екран оновлення
+          setTimeout(() => {
+            updateScreen.classList.remove('active');
+            
+            // Показуємо сповіщення
+            showUpdateNotification();
+          }, 1000);
+        }, 2000);
+      });
+    }
+    
+    // Оновлення статистики
+    function updateStatistics() {
+      const stats = document.querySelectorAll('.stat-number');
+      stats.forEach(stat => {
+        const currentValue = parseInt(stat.textContent);
+        const newValue = Math.floor(currentValue * (1 + Math.random() * 0.1));
+        stat.textContent = newValue + '+';
+        
+        // Анімуємо цифру
+        const originalText = stat.textContent;
+        stat.style.animation = 'none';
+        setTimeout(() => {
+          stat.style.animation = 'pulse 0.5s ease-in-out';
+        }, 10);
+      });
+    }
+    
+    // Анімація кнопок
+    function animateButtons() {
+      const orderButtons = document.querySelectorAll('.btn-order');
+      orderButtons.forEach(btn => {
+        btn.style.animation = 'none';
+        setTimeout(() => {
+          btn.style.animation = 'pulse-order 2s infinite';
+        }, 10);
+      });
+    }
+    
+    // Анімація відео
+    function animateVideoItems() {
+      const videoItems = document.querySelectorAll('.video-item');
+      videoItems.forEach((item, index) => {
+        setTimeout(() => {
+          item.style.transform = 'translateY(-10px)';
+          setTimeout(() => {
+            item.style.transform = '';
+          }, 500);
+        }, index * 100);
+      });
+    }
+    
+    // Показуємо сповіщення про оновлення
+    function showUpdateNotification() {
+      // Створюємо сповіщення
+      const notification = document.createElement('div');
+      notification.innerHTML = `
+        <div style="position: fixed; top: 100px; right: 20px; background: rgba(255, 0, 51, 0.9); color: white; padding: 15px 20px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); z-index: 9999; animation: slideInRight 0.3s ease-out;">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <i class="fas fa-check-circle"></i>
+            <div>
+              <strong>Сайт оновлено!</strong>
+              <div style="font-size: 0.9rem; opacity: 0.9;">Статистика та анімації оновлені</div>
+            </div>
+          </div>
+        </div>
+      `;
+      
+      // Додаємо стилі для анімації
+      const style = document.createElement('style');
+      style.textContent = `
+        @keyframes slideInRight {
+          from { transform: translateX(100%); opacity: 0; }
+          to { transform: translateX(0); opacity: 1; }
+        }
+      `;
+      document.head.appendChild(style);
+      
+      document.body.appendChild(notification);
+      
+      // Видаляємо сповіщення через 3 секунди
+      setTimeout(() => {
+        notification.style.animation = 'slideInRight 0.3s ease-out reverse';
+        setTimeout(() => {
+          document.body.removeChild(notification);
+        }, 300);
+      }, 3000);
+    }
+
+    // ===== АНІМАЦІЇ ЧИСЕЛ =====
+    function animateCounter(element, target) {
+      let current = 0;
+      const increment = target / 100;
+      const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) {
+          element.textContent = target + '+';
+          clearInterval(timer);
+        } else {
+          element.textContent = Math.floor(current) + '+';
+        }
+      }, 20);
+    }
+
+    function initCounters() {
+      const counters = document.querySelectorAll('.stat-number');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const text = entry.target.textContent;
+            const target = parseInt(text.replace('+', ''));
+            animateCounter(entry.target, target);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.5 });
+
+      counters.forEach(counter => {
+        observer.observe(counter);
+      });
+    }
+
+    // ===== ФОРМА =====
+    function initForm() {
+      const form = document.getElementById('orderForm');
+      const budgetSelect = document.getElementById('budgetSelect');
+      
+      // Покращуємо select
+      budgetSelect.addEventListener('focus', () => {
+        budgetSelect.style.background = 'rgba(255, 255, 255, 0.05)';
+      });
+      
+      budgetSelect.addEventListener('blur', () => {
+        budgetSelect.style.background = 'rgba(255, 255, 255, 0.03)';
+      });
+      
+      // Відправка форми
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Валідація
+        const inputs = this.querySelectorAll('input[required], select[required]');
+        let isValid = true;
+        
+        inputs.forEach(input => {
+          if (!input.value.trim()) {
+            input.style.borderColor = '#ff4757';
+            isValid = false;
+          } else {
+            input.style.borderColor = '';
+          }
+        });
+        
+        if (!isValid) {
+          alert('Будь ласка, заповніть всі обов\'язкові поля');
+          return;
+        }
+        
+        const formData = {
+          name: this.querySelector('input[type="text"]').value,
+          email: this.querySelector('input[type="email"]').value,
+          contact: this.querySelectorAll('input[type="text"]')[1].value,
+          budget: budgetSelect.value,
+          description: this.querySelector('textarea').value
+        };
+
+        const telegramBotToken = "8362496174:AAEB9i_f8Ucy2rVOCspgYD6bxvBmHGLD01A";
+        const chatId = "6683184573";
+        
+        const message = `
+🎯 НОВА ЗАЯВКА KXVisuals
+👤 Ім'я: ${formData.name}
+📧 Email: ${formData.email}
+📱 Контакт: ${formData.contact}
+💰 Бюджет: ${formData.budget}₴
+📝 Проєкт:
+${formData.description}
+        `;
+
+        // Показуємо індикатор завантаження
+        const submitBtn = this.querySelector('button[type="submit"]');
+        const originalHtml = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Відправка...';
+        submitBtn.disabled = true;
+        
+        fetch(`https://api.telegram.org/bot${telegramBotToken}/sendMessage`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            chat_id: chatId,
+            text: message,
+            parse_mode: 'HTML'
+          })
+        })
+        .then(response => response.json())
+        .then(data => {
+          if (data.ok) {
+            // Анімація успіху
+            submitBtn.innerHTML = '<i class="fas fa-check"></i> Відправлено!';
+            submitBtn.style.background = '#00b894';
+            
+            setTimeout(() => {
+              alert('✅ Заявку відправлено! Ми зв\'яжемося з вами протягом 15 хвилин.');
+              this.reset();
+              submitBtn.innerHTML = originalHtml;
+              submitBtn.style.background = '';
+              submitBtn.disabled = false;
+            }, 1000);
+          } else {
+            submitBtn.innerHTML = '<i class="fas fa-times"></i> Помилка';
+            submitBtn.style.background = '#ff4757';
+            
+            setTimeout(() => {
+              alert('❌ Помилка відправки. Спробуйте ще раз.');
+              submitBtn.innerHTML = originalHtml;
+              submitBtn.style.background = '';
+              submitBtn.disabled = false;
+            }, 1000);
+          }
+        })
+        .catch(error => {
+          console.error('Error:', error);
+          alert('❌ Помилка мережі. Спробуйте ще раз.');
+          submitBtn.innerHTML = originalHtml;
+          submitBtn.disabled = false;
+        });
+      });
+    }
+
+    // ===== ПЛАВНИЙ СКРОЛ =====
+    function initSmoothScroll() {
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            target.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start'
+            });
+          }
+        });
+      });
+    }
+
+    // ===== ХЕДЕР ПРИ СКРОЛІ =====
+    function initHeaderScroll() {
+      const header = document.querySelector('header');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 100) {
+          header.style.background = 'rgba(0, 0, 0, 0.95)';
+          header.style.backdropFilter = 'blur(20px)';
+        } else {
+          header.style.background = 'rgba(0, 0, 0, 0.8)';
+          header.style.backdropFilter = 'blur(20px)';
+        }
+      });
+    }
+
+    // ===== ІНІЦІАЛІЗАЦІЯ ВСЬОГО =====
+    document.addEventListener('DOMContentLoaded', function() {
+      createAnimatedBackground();
+      initSiteUpdate();
+      initCounters();
+      initForm();
+      initSmoothScroll();
+      initHeaderScroll();
+      
+      console.log('KXVisuals завантажено! Клацайте на лого для оновлення сайту!');
+    });
+  </script>
+</body>
+</html>
